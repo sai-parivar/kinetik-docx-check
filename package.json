@@ -5,6 +5,6 @@
   "type": "module",
   "description": "Run an offline DOCX preflight after a Node export, using local Python 3.10+",
   "exports": "./index.mjs",
-  "files": ["index.mjs", "check.py", "kinetik_docx/*.py", "README.md", "LICENSE"],
+  "files": ["index.mjs", "check.py", "kinetik_docx/*.py", "README.md", "WORKFLOWS.md", "LICENSE"],
   "engines": {"node": ">=18"}
 }

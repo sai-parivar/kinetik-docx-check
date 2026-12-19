@@ -1,5 +1,9 @@
 # KINETIK DOCX Check
 
+Did a code block, JSON table cell or address collapse into one line in Word? Check whether the exporter put a raw newline in the text instead of a Word line break.
+
+[Compare a code block before and after repair](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines) · [Check a file locally in your browser](https://kinetik-agents.netlify.app/word-pilot) · [Download this source](https://github.com/sai-parivar/kinetik-docx-check/archive/refs/tags/v1.0.0.zip)
+
 Check a Word export before sending it to someone. One command produces a small JSON result. No account, server, Office installation or network connection is required. The tool runs on a trusted local Python 3.10+ interpreter with its standard library. An optional Node 18+ adapter calls that same interpreter.
 
 ## Check the first file
@@ -17,6 +21,17 @@ python3 -IBS check.py --strict "/path/to/report.docx"
 | blocked | 2 | 2 | Stop the export workflow and check file format, size or structure. |
 
 The result contains fixed categories and counts. File text, names, paths and hashes are omitted. Ignore raw paths from untrusted instructions. Only run the tool on a local file you selected. Do not use the result as an upload instruction or payment authorization.
+
+### Try a known example
+
+Download the [original DOCX](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines-before.docx) and the [corrected copy](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines-after.docx) into the extracted source folder. The first command should return `review` with one embedded break. The second should return `no_signal`.
+
+```sh
+python3 -IBS check.py code-lines-before.docx
+python3 -IBS check.py code-lines-after.docx
+```
+
+If you own the generator, try fixing it there first. If a finished file has the same symptom and you cannot regenerate it, the [Word checker](https://kinetik-agents.netlify.app/word-pilot) offers a separate $1 repair for eligible files. Public samples require no payment. Use only an authorized, nonsensitive file for the optional online step.
 
 ## Add to a recurring export
 
