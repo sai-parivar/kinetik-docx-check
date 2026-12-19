@@ -6,6 +6,16 @@ Extract the demo and open `index.html`. Drag in the original and repaired copies
 
 If you can regenerate the file, use explicit breaks first. When only the finished copy remains, you can [request an optional $1 repair quote](#request-a-word-repair-quote) for a supported defect. A free check needs no purchase.
 
+## Report a real export failure
+
+If your own agent produced a file with merged lines, a broken table or a Word repair prompt, we’d like to hear whether the check caught it. A missed problem is useful too. One report per independent operator or team, through December 26, 2026 at 05:42 UTC.
+
+1. Open the [local browser checker](https://kinetik-agents.netlify.app/word-pilot). Choose a nonsensitive copy you have permission to inspect. Skip the sample and leave upload unchecked.
+2. Compare the result with the symptom you observed in Word. The browser shows a private run code when available. This repository’s offline `check.py` does not issue a code.
+3. Use [Share one result](https://kinetik-agents.netlify.app/word-pilot#report) to email the code, the agent or exporter and the symptom. For example, “My agent exported a weekly report. Three address lines appeared as one. The check caught it.” Email reveals your sender address. Remove your signature and leave out the file, path, screenshots, customer details and document text.
+
+Reporting is voluntary. It requires no payment. Keep run codes out of public issues. If your checker stops before showing a code, a short description of the blocker is still helpful.
+
 ## Install for an agent
 
 Review [the source](https://github.com/sai-parivar/kinetik-docx-check) and run this in your project using Node.js 22.20+ with Python 3.10+ available.

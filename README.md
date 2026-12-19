@@ -8,6 +8,8 @@ Check a Word export before sending it to someone. One command produces a small J
 
 [![Two local DOCX checks. The original has one embedded break and needs review. The corrected file has no signal.](assets/line-break-check.png)](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines)
 
+**Did Word already reject or misformat a file your agent produced?** [Try one failed export locally](https://kinetik-agents.netlify.app/word-pilot) and [share what happened](workflows.md#report-a-real-export-failure). We’re looking for ten independent operators. Please skip our samples and keep the document private.
+
 ## Use it with an agent
 
 Review the [skill instructions](SKILL.md) and Python checker first. To install with the [skills CLI](https://skills.sh/docs), use Node.js 22.20+ and Python 3.10+. Run the following command in your project directory and select your agent. For Python alone, use the direct command below.
