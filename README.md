@@ -6,6 +6,18 @@ Did a code block, JSON table cell or address collapse into one line in Word? Che
 
 Check a Word export before sending it to someone. One command produces a small JSON result. No account, server, Office installation or network connection is required. The tool runs on a trusted local Python 3.10+ interpreter with its standard library. An optional Node 18+ adapter calls that same interpreter.
 
+[![Two local DOCX checks. The original has one embedded break and needs review. The corrected file has no signal.](assets/line-break-check.png)](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines)
+
+## Use it with an agent
+
+Review the [skill instructions](SKILL.md) and Python checker first. To install with the [skills CLI](https://skills.sh/docs), use Node.js 22.20+ and Python 3.10+. Run the following command in your project directory and select your agent. For Python alone, use the direct command below.
+
+```sh
+npx skills add sai-parivar/kinetik-docx-check --skill kinetik-docx-check
+```
+
+Try asking, “Check the DOCX I just exported. Did any code blocks or addresses lose their line breaks? Keep it local.” The skill uses the Python checker. Installing from GitHub requires a connection. Checking a file does not.
+
 ## Check the first file
 
 Extract the source into a fresh folder. Review the code. Run from that folder with an absolute path to your own local export. Windows users can substitute `python` for `python3`.
@@ -64,7 +76,7 @@ if (result.state !== "no_signal") console.log(result)
 
 ### Automation and agent workflows
 
-Run the strict command after the export and branch on its exit status. Never submit a document automatically. Examples for weekly updates, research briefs, proposals and résumés are in [the workflow notes](WORKFLOWS.md).
+Run the strict command after the export and branch on its exit status. Never submit a document automatically. Examples for weekly updates, research briefs, proposals and résumés are in [the workflow notes](workflows.md).
 
 ## What it detects
 
