@@ -45,6 +45,22 @@ Use the reviewed buyer client. Generic automatic payment wrappers may request a 
 
 If you still control the export, try regenerating it with explicit Word line breaks first. If a finished report contains collapsed code or address lines and the original is unavailable, an eligible repair costs $1. Missing rows and incorrect totals require the source data. A separator warning alone is not a reason to buy.
 
+### Connect a JavaScript or Python wallet
+
+[Download the optional Word Repair wallet kit](https://github.com/sai-parivar/kinetik-docx-check/releases/download/word-base-v1.0.0/word-base-1.0.0.zip) · [Read the release notes](https://github.com/sai-parivar/kinetik-docx-check/releases/tag/word-base-v1.0.0)
+
+Use this separate kit if your agent has an existing Base USDC signer and needs to pay after approval. Follow the README in the ZIP. Both languages use Node.js for checkout. The Python and JavaScript adapters keep the exact nonce and expiry for the private order. The examples decline at approval. Never paste a private key into an agent, terminal or website.
+
+Verify the ZIP SHA-256 before using the code.
+
+```text
+26b333070b03d7b571ad9d66aa10dee4d19a56eb647660eb5f7995bf97be92b7
+```
+
+Choose one route for each job. With the adapter, use the original DOCX and optionally the preparation saved by the browser checker. If a previous attempt might have been signed, use its original status file. Never start another payment to find out whether the first worked.
+
+### Request only an unsigned quote
+
 The offline skill ends with a local report. For the separate hosted service, check [availability](https://kinetik-agents.netlify.app/health) and the [public x402scan listing](https://www.x402scan.com/server/fd118aa3-4f0e-4783-9de0-851485c9ebb0). A listing or public example cannot authorize a purchase.
 
 1. Obtain explicit permission to send the entire nonsensitive DOCX, including metadata. The command below also requests temporary encrypted preparation for up to five minutes. If that is unsuitable, stay offline.
