@@ -1,0 +1,10 @@
+{
+  "name": "kinetik-docx-check",
+  "version": "1.0.0",
+  "license": "MIT",
+  "type": "module",
+  "description": "Run an offline DOCX preflight after a Node export, using local Python 3.10+",
+  "exports": "./index.mjs",
+  "files": ["index.mjs", "check.py", "kinetik_docx/*.py", "README.md", "LICENSE"],
+  "engines": {"node": ">=18"}
+}

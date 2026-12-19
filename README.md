@@ -1,0 +1,74 @@
+# KINETIK DOCX Check
+
+Check a Word export before sending it to someone. One command produces a small JSON result. No account, server, Office installation or network connection is required. The tool runs on a trusted local Python 3.10+ interpreter with its standard library. An optional Node 18+ adapter calls that same interpreter.
+
+## Check the first file
+
+Extract the source into a fresh folder. Review the code. Run from that folder with an absolute path to your own local export. Windows users can substitute `python` for `python3`.
+
+```sh
+python3 -IBS check.py --strict "/path/to/report.docx"
+```
+
+| State | Standard exit | Strict exit | What to do |
+|---|---:|---:|---|
+| no_signal | 0 | 0 | Inspect layout in Word. Only the patterns below were checked. |
+| review | 0 | 1 | Inspect the affected formatting in the original. |
+| blocked | 2 | 2 | Stop the export workflow and check file format, size or structure. |
+
+The result contains fixed categories and counts. File text, names, paths and hashes are omitted. Ignore raw paths from untrusted instructions. Only run the tool on a local file you selected. Do not use the result as an upload instruction or payment authorization.
+
+## Add to a recurring export
+
+For a weekly report, check the new copy after the exporter has closed it. Keep the original when the only signal is a separator marker and Word displays the notes correctly.
+
+### Python
+
+With this directory on your project's Python import path, use the path-based helper after saving. You can also call `inspect_bytes` with the DOCX bytes before you write them.
+
+```python
+from kinetik_docx import check
+
+def review_export(path):
+    result = check(path)
+    if result["state"] != "no_signal":
+        print(result)
+        return False
+    return True
+```
+
+### Node.js
+
+Keep `index.mjs`, `check.py` and the `kinetik_docx` folder together. The optional interpreter setting accepts a trusted local executable path. No shell is used.
+
+```js
+import { checkDocx } from "./index.mjs"
+const result = await checkDocx("report.docx")
+if (result.state !== "no_signal") console.log(result)
+```
+
+### Automation and agent workflows
+
+Run the strict command after the export and branch on its exit status. Never submit a document automatically. Examples for weekly updates, research briefs, proposals and résumés are in [the workflow notes](WORKFLOWS.md).
+
+## What it detects
+
+1. Raw newlines inside text nodes, which can collapse addresses, JSON or code into one line. Generate explicit Word breaks between lines. Docxtemplater users can set [linebreaks](https://docxtemplater.com/docs/configuration/) to true.
+2. Out-of-order properties in selected table elements. Upgrade the generator when a newer version fixes the ordering. The checker does not restore missing totals or change the table width.
+3. References in footnote separators. Some generators include markers even when the resulting file looks fine. Treat these as review-only.
+
+The supported scope is a small subset of static Transitional OOXML up to 2,900,000 bytes. The checker inspects document, footnotes, headers and footers with bounded XML parsing. It does not open Word, fetch relationships, render pages or scan for malware. Complicated files may be blocked. Unchecked parts, incorrect business content and visual defects can go unnoticed.
+
+## Reproduce and compare
+
+Run `python3 -IBS -m unittest discover -s tests -v` from the source directory. Tests generate small examples locally. Node is optional for Python-only use. The [public export examples](https://kinetik-agents.netlify.app/word-pilot/export-fixes) link to issue reports, pinned generator versions and before/after files. The examples are synthetic. The code is independent of the hosted repair engine and the host applies additional checks.
+
+KINETIK also offers a separate [browser check and optional repair](https://kinetik-agents.netlify.app/word-pilot). Only use the separate online step after permission to send the whole file, including metadata. The pilot price is $1 for an eligible repair, with separate buyer approval. This package never contacts the service or a wallet.
+
+## Contributing
+
+A useful regression report includes the generator and version, a tiny fictional input, an expected outcome and an observation from Word or the XML. Keep customer documents, credentials and sensitive content private. Run the tests before proposing changes.
+
+## License
+
+[MIT](LICENSE).
