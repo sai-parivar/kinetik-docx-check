@@ -1,4 +1,20 @@
-# Add one check after export
+# Did Word collapse your code into one line?
+
+**[Check a DOCX on this device](https://kinetik-agents.netlify.app/word-pilot)** · [See the two-line example](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines) · [Download the drag-and-drop demo](https://kinetik-agents.netlify.app/word-pilot/line-break-demo.zip)
+
+Extract the demo and open `index.html`. Drag in the original and repaired copies. The original has one hidden newline. The repaired file has an explicit Word break. The demo works offline, without sending a document or asking for a wallet.
+
+If you can regenerate the file, use explicit breaks first. When only the finished copy remains, you can [request an optional $1 repair quote](#request-a-word-repair-quote) for a supported defect. A free check needs no purchase.
+
+## Install for an agent
+
+Review [the source](https://github.com/sai-parivar/kinetik-docx-check) and run this in your project using Node.js 22.20+ with Python 3.10+ available.
+
+```sh
+npx skills add sai-parivar/kinetik-docx-check --skill kinetik-docx-check
+```
+
+## Add one check after export
 
 Run this tool in the step that receives the completed file. Accept only a path from your own trusted job. Preserve the source and place the file on hold for manual review if the exit status is nonzero. The scanner itself never writes a corrected copy.
 
@@ -11,6 +27,8 @@ Run this tool in the step that receives the completed file. Accept only a path f
 
 ## Local job example
 
+For a Python-only job, [download the source](https://github.com/sai-parivar/kinetik-docx-check/archive/refs/heads/main.zip), extract it and run from its folder. Set `REPORT_PATH` to a local file.
+
 ```sh
 python3 -IBS check.py --strict "$REPORT_PATH"
 ```
@@ -22,6 +40,8 @@ With a CI runner, keep the input on your own runner. Do not enable public upload
 Describe a real symptom first. For merged lines look for a raw newline in Word text rather than an explicit break in a run. For a table, identify which property is misplaced. Check the original in Word before requesting any external action. An agent must stop if it lacks approval to share a file or spend money.
 
 ## Request a Word Repair quote
+
+Use the reviewed buyer client. Generic automatic payment wrappers may request a signature even for a public preview, replace the required nonce or use a different expiry. Stop on any mismatch. If a local check returns `ambiguous_breaks`, inspect the original line endings. Converting extra newlines can duplicate existing breaks.
 
 If you still control the export, try regenerating it with explicit Word line breaks first. If a finished report contains collapsed code or address lines and the original is unavailable, an eligible repair costs $1. Missing rows and incorrect totals require the source data. A separator warning alone is not a reason to buy.
 

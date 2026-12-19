@@ -62,6 +62,23 @@ def word(body=CLEAN, *, extra=None):
     return stream.getvalue()
 
 
+class BreakAdjacencyTests(unittest.TestCase):
+    def test_ambiguous_runs_blocked_without_a_paid_step(self):
+        for run in ("<w:t>&#13;</w:t>", "<w:t>\n</w:t>", "<w:t>&#10;&#10;</w:t>"):
+            for a, b in [(run, "<w:br/>"), ("<w:br/>", run)]:
+                data = word(f"<w:p><w:r>{a}</w:r><w:r><w:rPr/><w:t/>{b}</w:r></w:p>")
+                result = inspect_bytes(data)
+                self.assertEqual((result["state"], result["reason"]), ("blocked", "ambiguous_breaks"))
+                self.assertFalse(result["payable"])
+                self.assertNotIn("guide", result)
+
+    def test_real_text_and_separate_paragraphs_remain_reviewable(self):
+        for body in ("<w:p><w:r><w:br/><w:t>A&#10;B</w:t></w:r></w:p>",
+                     "<w:p><w:r><w:t>&#10;</w:t></w:r></w:p><w:p><w:r><w:br/></w:r></w:p>",
+                     "<w:p><w:r><w:br/><w:tab/><w:t>&#10;</w:t></w:r></w:p>"):
+            self.assertEqual(inspect_bytes(word(body))["state"], "review")
+
+
 def table(properties):
     return (
         f'<w:tbl><w:tblPr>{properties}</w:tblPr><w:tblGrid><w:gridCol w:w="1200"/></w:tblGrid>'

@@ -1,6 +1,6 @@
 {
   "name": "kinetik-docx-check",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "license": "MIT",
   "type": "module",
   "description": "Run an offline DOCX preflight after a Node export, using local Python 3.10+",

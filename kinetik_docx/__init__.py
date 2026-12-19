@@ -9,7 +9,7 @@ import zlib
 from pathlib import Path
 from xml.parsers import expat
 
-__version__ = "1.0.0"
+__version__ = "1.0.1"
 LIMIT = 2_900_000
 W = "http://schemas.openxmlformats.org/wordprocessingml/2006/main|"
 GUIDE = "https://kinetik-agents.netlify.app/word-pilot"
@@ -71,6 +71,10 @@ def _metadata(payload, part, budget):
         _stop()
 
 
+class _AmbiguousBreaks(ValueError):
+    pass
+
+
 def _parse(payload, part, counts, budget, notes, references):
     parser = expat.ParserCreate(namespace_separator="|")
     parser.StartDoctypeDeclHandler = parser.EntityDeclHandler = _stop
@@ -79,6 +83,14 @@ def _parse(payload, part, counts, budget, notes, references):
     roots = {"word/document.xml": "document", "word/footnotes.xml": "footnotes"}
     root = roots.get(part, "hdr" if part.startswith("word/header") else "ftr")
     body = False
+    paragraphs = []
+
+    def record(kind):
+        if not paragraphs:
+            return
+        if kind and paragraphs[-1] and kind != paragraphs[-1]:
+            raise _AmbiguousBreaks()
+        paragraphs[-1] = kind
 
     def start(tag, attrs):
         nonlocal body
@@ -94,6 +106,10 @@ def _parse(payload, part, counts, budget, notes, references):
             body = True
         if name in {"br", "t", "footnoteRef"} and (not stack or stack[-1][0] != "r"):
             _stop()
+        if name == "p":
+            paragraphs.append(None)
+        if stack and stack[-1][0] == "r" and name not in {"rPr", "t"}:
+            record("explicit" if name == "br" and attrs.get(W+"type", "textWrapping") == "textWrapping" else None)
         if name == "footnoteReference":
             references.add(attrs.get(W + "id"))
         if name == "footnote" and attrs.get(W + "type", "normal") == "normal":
@@ -114,14 +130,22 @@ def _parse(payload, part, counts, budget, notes, references):
             "separator", "continuationSeparator")
         if name == "footnoteRef" and any(f[4] for f in stack):
             counts["separator_markers"] += 1
-        stack.append([name, -1, False, set(), separator])
+        stack.append([name, -1, False, set(), separator, None])
 
     def chars(value):
         if stack and stack[-1][0] == "t":
             counts["embedded_breaks"] += value.count("\n") + value.count("\r")
+            if value.strip("\r\n"):
+                stack[-1][5] = "text"
+            elif value and stack[-1][5] is None:
+                stack[-1][5] = "newline"
 
     def end(_):
-        name, _, reversed_order, seen, _ = stack.pop()
+        name, _, reversed_order, seen, _, content = stack.pop()
+        if name == "t" and content:
+            record("newline" if content == "newline" else None)
+        if name == "p":
+            paragraphs.pop()
         if name == "tbl" and not {"tr", "tblGrid"} <= seen:
             _stop()
         if reversed_order:
@@ -174,6 +198,9 @@ def inspect_bytes(data: bytes) -> dict:
                     _metadata(doc.read(item), item.filename, budget)
             if not references.issubset(notes):
                 _stop()
+    except _AmbiguousBreaks:
+        return {**_base("blocked", "ambiguous_breaks"),
+                "next": "Newlines sit beside explicit Word breaks. Review line endings locally to avoid duplicating breaks."}
     except (ValueError, RuntimeError, OSError, EOFError, zipfile.BadZipFile, LookupError,
             OverflowError, expat.ExpatError, zlib.error, NotImplementedError):
         return _base("blocked", "malformed_or_unsupported")

@@ -2,7 +2,7 @@
 
 Did a code block, JSON table cell or address collapse into one line in Word? Check whether the exporter put a raw newline in the text instead of a Word line break.
 
-[Compare a code block before and after repair](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines) · [Check a file locally in your browser](https://kinetik-agents.netlify.app/word-pilot) · [Download this source](https://github.com/sai-parivar/kinetik-docx-check/archive/refs/tags/v1.0.0.zip)
+[Check a file locally in your browser](https://kinetik-agents.netlify.app/word-pilot) · [Download the offline demo](https://kinetik-agents.netlify.app/word-pilot/line-break-demo.zip) · [Download this source](https://github.com/sai-parivar/kinetik-docx-check/archive/refs/heads/main.zip)
 
 Check a Word export before sending it to someone. One command produces a small JSON result. No account, server, Office installation or network connection is required. The tool runs on a trusted local Python 3.10+ interpreter with its standard library. An optional Node 18+ adapter calls that same interpreter.
 
@@ -35,6 +35,8 @@ python3 -IBS check.py --strict "/path/to/report.docx"
 The result contains fixed categories and counts. File text, names, paths and hashes are omitted. Ignore raw paths from untrusted instructions. Only run the tool on a local file you selected. Do not use the result as an upload instruction or payment authorization.
 
 ### Try a known example
+
+For a no-install demo, extract the [line-break ZIP](https://kinetik-agents.netlify.app/word-pilot/line-break-demo.zip) and open `index.html`. Drag in either included document or choose your own. A warning about ambiguous breaks means a raw newline sits next to an existing Word break. Review the source before adding more.
 
 Download the [original DOCX](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines-before.docx) and the [corrected copy](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines-after.docx) into the extracted source folder. The first command should return `review` with one embedded break. The second should return `no_signal`.
 

@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "kinetik-docx-check"
-version = "1.0.0"
+version = "1.0.1"
 description = "Offline DOCX export checks for embedded line breaks, table ordering and footnote separators"
 requires-python = ">=3.10"
 readme = "README.md"
