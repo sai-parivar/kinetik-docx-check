@@ -92,6 +92,8 @@ Run `python3 -IBS -m unittest discover -s tests -v` from the source directory. T
 
 KINETIK also offers a separate [browser check and optional repair](https://kinetik-agents.netlify.app/word-pilot). Only use the separate online step after permission to send the whole file, including metadata. The pilot price is $1 for an eligible repair, with separate buyer approval. This package never contacts the service or a wallet.
 
+If a finished report has collapsed lines and you cannot regenerate it, see the [verified Word Repair listing on x402scan](https://www.x402scan.com/server/fd118aa3-4f0e-4783-9de0-851485c9ebb0) and [how to request an unsigned $1 quote](workflows.md#request-a-word-repair-quote). Never sign a directory example.
+
 ## Contributing
 
 A useful regression report includes the generator and version, a tiny fictional input, an expected outcome and an observation from Word or the XML. Keep customer documents, credentials and sensitive content private. Run the tests before proposing changes.

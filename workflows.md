@@ -20,3 +20,19 @@ With a CI runner, keep the input on your own runner. Do not enable public upload
 ## Raise a useful problem
 
 Describe a real symptom first. For merged lines look for a raw newline in Word text rather than an explicit break in a run. For a table, identify which property is misplaced. Check the original in Word before requesting any external action. An agent must stop if it lacks approval to share a file or spend money.
+
+## Request a Word Repair quote
+
+If you still control the export, try regenerating it with explicit Word line breaks first. If a finished report contains collapsed code or address lines and the original is unavailable, an eligible repair costs $1. Missing rows and incorrect totals require the source data. A separator warning alone is not a reason to buy.
+
+The offline skill ends with a local report. For the separate hosted service, check [availability](https://kinetik-agents.netlify.app/health) and the [public x402scan listing](https://www.x402scan.com/server/fd118aa3-4f0e-4783-9de0-851485c9ebb0). A listing or public example cannot authorize a purchase.
+
+1. Obtain explicit permission to send the entire nonsensitive DOCX, including metadata. The command below also requests temporary encrypted preparation for up to five minutes. If that is unsuitable, stay offline.
+2. Use Node.js 22 or newer. Save and review the [buyer client](https://kinetik-agents.netlify.app/rescue.mjs) in a private directory outside the repository. Verify the [published digest](https://kinetik-agents.netlify.app/checksums-2.5.1.txt). The version we tested has SHA-256 `a722bbf3017c2206216629ecfd532560d88e82e934371351b2c021190d866f1c`.
+3. Replace the filename with an authorized file of your own. Use a fresh, private output directory. The command stops at an unsigned quote or a hold.
+
+```sh
+node rescue.mjs checkout word report.docx --allow-upload --max-usd 1.00 --method base --out private-quote
+```
+
+No funds move at this step. A purchase requires separate approval and a compatible Base USDC wallet that respects the server's exact nonce and expiry. Verify the recipient, the price and the digest of the original private order before signing. Never put credentials or recovery files in chat, source control or a directory submission. Never sign `price_only`, `base_quote` or sample data. If interrupted after payment, use the original status file and the [recovery instructions](https://kinetik-agents.netlify.app/docs#client) rather than paying again.
