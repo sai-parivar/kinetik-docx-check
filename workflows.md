@@ -1,8 +1,21 @@
 # Did Word collapse your code into one line?
 
-**[Check a DOCX on this device](https://kinetik-agents.netlify.app/word-pilot)** · [See the two-line example](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines) · [Download the drag-and-drop demo](https://kinetik-agents.netlify.app/word-pilot/line-break-demo.zip)
+**[Download the offline checker](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-docx-offline-1.0.0.zip)** · [Agent kit](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-word.zip) · [Check in a browser without installing](https://kinetik-agents.netlify.app/word-pilot)
 
-Extract the demo and open `index.html`. Drag in the original and repaired copies. The original has one hidden newline. The repaired file has an explicit Word break. The demo works offline, without sending a document or asking for a wallet.
+## Offline downloads
+
+Extract the browser ZIP into a private folder. Open `index.html` in a recent desktop browser and choose a file. Try `original.docx` and `repaired.docx` to see what a collapsed JSON block looks like. The page makes no network requests. Neither sample counts as an operator test.
+
+For a recurring agent workflow, extract `kinetik-word.zip`, review the files and follow its README. The local command uses Python 3.10 or newer. You can keep both downloads for use during a hosting outage.
+
+| File | SHA-256 |
+| --- | --- |
+| `kinetik-docx-offline-1.0.0.zip` | `f53dbc0a737301e8fcc4aea910dc05dff2893b627b0b661aa587030cf5774947` |
+| `kinetik-word.zip` | `d40bcdfe3b35616cae58770204760d2d029b77949cc91b206d355341cfbb2b6b` |
+
+### When the online service is unavailable
+
+Local checking and the Word examples keep working. If the hosted service is unavailable, wait before starting checkout. For an earlier order, keep its original private folder and status file. Never repeat an uncertain payment or paste a claim key into chat, an issue or email. The local checker cannot accept payment, repair the file or retrieve a paid order.
 
 In our [Word for Windows comparison](https://kinetik-agents.netlify.app/word-pilot#word-proof), an exported JSON block appeared on one line. Restoring three Word breaks brought back the blank line and indentation. Both [the original](https://kinetik-agents.netlify.app/word-pilot/json-original.docx) and [the corrected copy](https://kinetik-agents.netlify.app/word-pilot/json-repaired.docx) are free. The checker excludes them from pilot reports and purchases.
 
@@ -12,11 +25,11 @@ If you can regenerate the file, use explicit breaks first. When only the finishe
 
 If your own agent produced a file with merged lines, a broken table or a Word repair prompt, we’d like to hear whether the check caught it. A missed problem is useful too. One report per independent operator or team, through December 26, 2026 at 05:42 UTC.
 
-1. Open the [local browser checker](https://kinetik-agents.netlify.app/word-pilot). Choose a nonsensitive copy you have permission to inspect. Skip the sample and leave upload unchecked.
-2. Compare the result with what you saw in Word. Choose **Review your prefilled report** after the local check. Pick the agent or exporter and the observed symptom. The optional last field lets you say what stopped you.
-3. Under [Share one result](https://kinetik-agents.netlify.app/word-pilot#report), choose **Review in email** or **Copy report**. Check the draft before sending. The run code is already included. Email reveals your sender address. Remove your signature and leave out file names, screenshots, customer details and document text.
+1. Use the [offline checker](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-docx-offline-1.0.0.zip) or the [hosted checker](https://kinetik-agents.netlify.app/word-pilot). Select one nonsensitive file you have permission to inspect. Skip the samples. No upload is needed.
+2. Compare the result with what you saw in Word. If you choose to report it, open the optional report below your result. Select the exporter or agent and the observed symptom. The last field is optional.
+3. Review the draft before sending it yourself. The local run code is already included. Sending email reveals your address. Remove your signature and leave out screenshots, names, attachments and customer details. A draft works offline, but sending it requires an email connection.
 
-Using the [separate pilot kit](https://kinetik-agents.netlify.app/word-pilot/kinetik-word.zip) with `--pilot` also gives you an optional email draft when a run code is available. This repository’s standalone `check.py` stays offline and does not issue codes.
+Using the [separate pilot kit](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-word.zip) with `--pilot` also gives you an optional email draft when a run code is available. This repository’s standalone `check.py` stays offline and does not issue codes.
 
 Reporting is voluntary. It requires no payment. Keep run codes out of public issues. If your checker stops before showing a code, a short description of the blocker is still helpful.
 

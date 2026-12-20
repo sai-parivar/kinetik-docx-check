@@ -2,13 +2,15 @@
 
 Did a code block, JSON table cell or address collapse into one line in Word? Check whether the exporter put a raw newline in the text instead of a Word line break.
 
-[Check a file locally in your browser](https://kinetik-agents.netlify.app/word-pilot) · [Download the offline demo](https://kinetik-agents.netlify.app/word-pilot/line-break-demo.zip) · [Download this source](https://github.com/sai-parivar/kinetik-docx-check/archive/refs/heads/main.zip)
+[Download the offline browser checker](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-docx-offline-1.0.0.zip) · [Agent integration kit](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-word.zip) · [Open the hosted checker](https://kinetik-agents.netlify.app/word-pilot)
+
+**Start without an account or server.** Extract the browser ZIP and open `index.html`. Choose a finished DOCX up to 2.9 MB. The file stays on your device. Both example files are included. [Verify the files and see the reporting options](workflows.md#offline-downloads).
 
 Check a Word export before sending it to someone. One command produces a small JSON result. No account, server, Office installation or network connection is required. The tool runs on a trusted local Python 3.10+ interpreter with its standard library. An optional Node 18+ adapter calls that same interpreter.
 
 [![Two local DOCX checks. The original has one embedded break and needs review. The corrected file has no signal.](assets/line-break-check.png)](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines)
 
-**Did Word already reject or misformat a file your agent produced?** [Try one failed export locally](https://kinetik-agents.netlify.app/word-pilot) and [share what happened](workflows.md#report-a-real-export-failure). We’re looking for ten independent operators. Please skip our samples and keep the document private.
+**Did Word already reject or misformat a file your agent produced?** [Try one failed export locally](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-docx-offline-1.0.0.zip) and [share what happened](workflows.md#report-a-real-export-failure). We’re looking for ten independent operators. Please skip our samples and keep the document private.
 
 ## Use it with an agent
 
@@ -38,7 +40,7 @@ The result contains fixed categories and counts. File text, names, paths and has
 
 ### Try a known example
 
-For a no-install demo, extract the [line-break ZIP](https://kinetik-agents.netlify.app/word-pilot/line-break-demo.zip) and open `index.html`. Drag in either included document or choose your own. A warning about ambiguous breaks means a raw newline sits next to an existing Word break. Review the source before adding more.
+For a no-install demo, extract the [offline ZIP](https://github.com/sai-parivar/kinetik-docx-check/releases/download/offline-v1.0.0/kinetik-docx-offline-1.0.0.zip) and open `index.html`. Drag in either included document or choose your own. A warning about ambiguous breaks means a raw newline sits next to an existing Word break. Review the source before adding more.
 
 Download the [original DOCX](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines-before.docx) and the [corrected copy](https://kinetik-agents.netlify.app/word-pilot/export-fixes/code-lines-after.docx) into the extracted source folder. The first command should return `review` with one embedded break. The second should return `no_signal`.
 
