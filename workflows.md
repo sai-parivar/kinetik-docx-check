@@ -4,6 +4,8 @@
 
 Extract the demo and open `index.html`. Drag in the original and repaired copies. The original has one hidden newline. The repaired file has an explicit Word break. The demo works offline, without sending a document or asking for a wallet.
 
+In our [Word for Windows comparison](https://kinetik-agents.netlify.app/word-pilot#word-proof), an exported JSON block appeared on one line. Restoring three Word breaks brought back the blank line and indentation. Both [the original](https://kinetik-agents.netlify.app/word-pilot/json-original.docx) and [the corrected copy](https://kinetik-agents.netlify.app/word-pilot/json-repaired.docx) are free. The checker excludes them from pilot reports and purchases.
+
 If you can regenerate the file, use explicit breaks first. When only the finished copy remains, you can [request an optional $1 repair quote](#request-a-word-repair-quote) for a supported defect. A free check needs no purchase.
 
 ## Report a real export failure
@@ -11,8 +13,10 @@ If you can regenerate the file, use explicit breaks first. When only the finishe
 If your own agent produced a file with merged lines, a broken table or a Word repair prompt, we’d like to hear whether the check caught it. A missed problem is useful too. One report per independent operator or team, through December 26, 2026 at 05:42 UTC.
 
 1. Open the [local browser checker](https://kinetik-agents.netlify.app/word-pilot). Choose a nonsensitive copy you have permission to inspect. Skip the sample and leave upload unchecked.
-2. Compare the result with the symptom you observed in Word. The browser shows a private run code when available. This repository’s offline `check.py` does not issue a code.
-3. Use [Share one result](https://kinetik-agents.netlify.app/word-pilot#report) to email the code, the agent or exporter and the symptom. For example, “My agent exported a weekly report. Three address lines appeared as one. The check caught it.” Email reveals your sender address. Remove your signature and leave out the file, path, screenshots, customer details and document text.
+2. Compare the result with what you saw in Word. Choose **Review your prefilled report** after the local check. Pick the agent or exporter and the observed symptom. The optional last field lets you say what stopped you.
+3. Under [Share one result](https://kinetik-agents.netlify.app/word-pilot#report), choose **Review in email** or **Copy report**. Check the draft before sending. The run code is already included. Email reveals your sender address. Remove your signature and leave out file names, screenshots, customer details and document text.
+
+Using the [separate pilot kit](https://kinetik-agents.netlify.app/word-pilot/kinetik-word.zip) with `--pilot` also gives you an optional email draft when a run code is available. This repository’s standalone `check.py` stays offline and does not issue codes.
 
 Reporting is voluntary. It requires no payment. Keep run codes out of public issues. If your checker stops before showing a code, a short description of the blocker is still helpful.
 
