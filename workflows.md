@@ -15,11 +15,33 @@ For a recurring agent workflow, extract `kinetik-word.zip`, review the files and
 
 ### When the online service is unavailable
 
-Local checking and the Word examples keep working. If the hosted service is unavailable, wait before starting checkout. For an earlier order, keep its original private folder and status file. Never repeat an uncertain payment or paste a claim key into chat, an issue or email. The local checker cannot accept payment, repair the file or retrieve a paid order.
+Local checking and the Word examples keep working. Wait for service to return before starting a new checkout. For an earlier order, use [confirmed-order recovery](#recover-a-confirmed-order). Never repeat an uncertain payment or paste a claim key into chat, an issue or email.
 
 In our [Word for Windows comparison](https://kinetik-agents.netlify.app/word-pilot#word-proof), an exported JSON block appeared on one line. Restoring three Word breaks brought back the blank line and indentation. Both [the original](https://kinetik-agents.netlify.app/word-pilot/json-original.docx) and [the corrected copy](https://kinetik-agents.netlify.app/word-pilot/json-repaired.docx) are free. The checker excludes them from pilot reports and purchases.
 
 If you can regenerate the file, use explicit breaks first. When only the finished copy remains, you can [request an optional $1 repair quote](#request-a-word-repair-quote) for a supported defect. A free check needs no purchase.
+
+## Recover a confirmed order
+
+Use the separate [recovery client](https://github.com/sai-parivar/kinetik-docx-check/releases/download/confirmed-recovery-v1.0.0/recover.mjs) if your payment may already have gone through and the normal status route is unavailable. It supports Word Repair, Sales Verification and Carousel Rescue. It cannot buy anything, settle a pending payment or start a new order.
+
+1. Keep the original private order folder. Use the `status.json` created by the client that actually submitted your order. Never send the file or its key through chat, email or an issue.
+2. Save and review `recover.mjs` in a private folder. Verify the SHA-256 of the download before running it. The expected value is `214cbdca4c88d8c58347e2c5d479f022dfd438c8a5edea25285dba241b87a46f`.
+3. This sends the original claim key once to KINETIK’s recovery service on Supabase. It does not include your original document, images, payment information or wallet credentials. Use the command only with permission to send that key. Node.js 22 or later is required.
+
+```sh
+node recover.mjs private-order/status.json --allow-recovery --out recovered-order
+```
+
+Replace the example path with your own private status file and use a new output folder. The client accepts only this HTTPS destination.
+
+```text
+https://ogdjqrhiykduflmtaasl.supabase.co/functions/v1/marketplace-recovery/v1/status
+```
+
+A confirmed result is saved as `response.json` and, for a file order, `repaired.docx` or `carousel.zip`. Verify the result before use. Protect the entire folder. Stored results expire after seven days. This pilot’s recovery endpoint closes no later than January 8, 2027 at 13:30 UTC.
+
+**Do not pay again.** A pending, missing, closed or unavailable response does not establish that a charge failed. Retain the original status file. If necessary, check again after the primary service returns. Never share the recovery key with support.
 
 ## Report a real export failure
 
@@ -98,4 +120,4 @@ The offline skill ends with a local report. For the separate hosted service, che
 node rescue.mjs checkout word report.docx --allow-upload --max-usd 1.00 --method base --out private-quote
 ```
 
-No funds move at this step. A purchase requires separate approval and a compatible Base USDC wallet that respects the server's exact nonce and expiry. Verify the recipient, the price and the digest of the original private order before signing. Never put credentials or recovery files in chat, source control or a directory submission. Never sign `price_only`, `base_quote` or sample data. If interrupted after payment, use the original status file and the [recovery instructions](https://kinetik-agents.netlify.app/docs#client) rather than paying again.
+No funds move at this step. A purchase requires separate approval and a compatible Base USDC wallet that respects the server's exact nonce and expiry. Verify the recipient, the price and the digest of the original private order before signing. Never put credentials or recovery files in chat, source control or a directory submission. Never sign `price_only`, `base_quote` or sample data. If interrupted after payment, use the original status file and the [recovery instructions](https://kinetik-agents.netlify.app/docs#client) rather than paying again. If the normal status route is offline, use the [independent recovery instructions](#recover-a-confirmed-order).

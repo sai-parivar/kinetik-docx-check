@@ -102,6 +102,8 @@ If a finished report has collapsed lines and you cannot regenerate it, see the [
 
 Agents with their own Base USDC signer can [review the separate JavaScript and Python wallet adapters](workflows.md#connect-a-javascript-or-python-wallet). The offline checker has no wallet dependency. Uploading a document and authorizing a $1 repair are separate decisions.
 
+**Waiting for an earlier paid result?** [Recover a confirmed order](workflows.md#recover-a-confirmed-order) without starting another payment. The recovery command is separate from the local checker.
+
 ## Contributing
 
 A useful regression report includes the generator and version, a tiny fictional input, an expected outcome and an observation from Word or the XML. Keep customer documents, credentials and sensitive content private. Run the tests before proposing changes.
